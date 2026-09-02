@@ -1,0 +1,590 @@
+{
+  "ok": true,
+  "counts": {
+    "items": 25,
+    "shop": 4
+  },
+  "errors": [],
+  "assets": [
+    {
+      "folder": "items",
+      "id": "coral_pearl",
+      "size": [
+        220,
+        184
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        4,
+        4,
+        216,
+        180
+      ],
+      "sha256": "0f074e274dcf2f09a31424a80b6456501d94bd4befdf849cdc50d52fd2629268"
+    },
+    {
+      "folder": "items",
+      "id": "gem_sapphire",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        22,
+        4,
+        197,
+        200
+      ],
+      "sha256": "52447959285854fee12193548301a7d1e330202a71d8baf9d4d7b925e1307a6b"
+    },
+    {
+      "folder": "items",
+      "id": "moonstone",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        26,
+        4,
+        193,
+        200
+      ],
+      "sha256": "2ef627fa3693e0874af0daba729cc0d753a6bc05e8dd55a02cc948e206ee3cb5"
+    },
+    {
+      "folder": "items",
+      "id": "ambergris",
+      "size": [
+        220,
+        200
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        4,
+        4,
+        216,
+        196
+      ],
+      "sha256": "903e2d3b7f60fc6c55d47a3aa4dd865b51720e4fcaf41958558d82d24746fab6"
+    },
+    {
+      "folder": "items",
+      "id": "shipwreck_coin",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        8,
+        4,
+        211,
+        200
+      ],
+      "sha256": "7c35d790d49c7103f50af9c8092a1e68c94d6944630ae87bf0172654cf99be18"
+    },
+    {
+      "folder": "items",
+      "id": "coral_crown",
+      "size": [
+        220,
+        201
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        4,
+        4,
+        216,
+        197
+      ],
+      "sha256": "c8762bc831f17b68356f1baf8d58e45df9f8f7c0695a97b39505a762ee372328"
+    },
+    {
+      "folder": "items",
+      "id": "mermaid_tear",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        45,
+        4,
+        174,
+        200
+      ],
+      "sha256": "dc7cf03fc13a76701e1e4e52419a2e288f9116a657cdfcab0d30364dc3643adb"
+    },
+    {
+      "folder": "items",
+      "id": "ancient_relic",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        37,
+        4,
+        182,
+        200
+      ],
+      "sha256": "086206311f33b4d59cd85345c4ece0b53de3cd3b4d69e12f04b33e1f17f6f2d4"
+    },
+    {
+      "folder": "items",
+      "id": "ancient_key",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        31,
+        4,
+        188,
+        200
+      ],
+      "sha256": "ceeff77a2ee9ce52db4b45700db1d0e8a709ca25f9f58350e06c5ebe13799402"
+    },
+    {
+      "folder": "items",
+      "id": "giant_clam_pearl",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        17,
+        4,
+        202,
+        200
+      ],
+      "sha256": "37a28fceefd0490395bd08c910e9e354a223a1d1cca334425af70bf2eb25a144"
+    },
+    {
+      "folder": "items",
+      "id": "icebound_chart",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        22,
+        4,
+        198,
+        200
+      ],
+      "sha256": "dc737bd67a37edf9b7dbbe160bda0a81177aa6df61d0dabd4fe7a92dab500665"
+    },
+    {
+      "folder": "items",
+      "id": "siren_scale",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        35,
+        4,
+        185,
+        199
+      ],
+      "sha256": "2364c4ece3ac9d28e8c3f0da2c949b3b557b280b3e48ff697af16231578996c3"
+    },
+    {
+      "folder": "items",
+      "id": "salt_crystal_rose",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        7,
+        4,
+        212,
+        200
+      ],
+      "sha256": "f32bf098a62c7e02ae751d29c477ccedc7f944466f28e08faeac1d894d00ebbc"
+    },
+    {
+      "folder": "items",
+      "id": "lighthouse_lens_shard",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        26,
+        4,
+        194,
+        200
+      ],
+      "sha256": "7ffb0a0a9511814f34ee3787ed9ef8b3627aab55145d2dcfd02d1b0951512a8d"
+    },
+    {
+      "folder": "items",
+      "id": "dragon_king_scale",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        29,
+        4,
+        190,
+        200
+      ],
+      "sha256": "f88521bd90fb99f397538ee5357a9046809c6f2af6da3a41bcb42cc21dfeeb57"
+    },
+    {
+      "folder": "items",
+      "id": "abyss_black_pearl",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        13,
+        4,
+        206,
+        200
+      ],
+      "sha256": "82c11324e8c588c9aa1dee505c2ebccbe50f6a5d551e632b146f3ba2d0aa8fdf"
+    },
+    {
+      "folder": "items",
+      "id": "whale_bone_pearl",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        13,
+        4,
+        207,
+        200
+      ],
+      "sha256": "5bad89ca490aabb34ca4c3a54a14e9df6895ea2a620a4f2fe12aa8c2cef4139f"
+    },
+    {
+      "folder": "items",
+      "id": "ancient_sea_page",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        12,
+        4,
+        208,
+        200
+      ],
+      "sha256": "a38246df55ed22e1aed08257f244970a65bc9a8bf3c2bec5f4d34a4893abc1fb"
+    },
+    {
+      "folder": "items",
+      "id": "jellyfish_heart",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        18,
+        4,
+        202,
+        200
+      ],
+      "sha256": "2a15b6161bb0c55eff71a123565d9f65a373005a04ca975c239ee0bb988071df"
+    },
+    {
+      "folder": "items",
+      "id": "altar_blood_jade",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        35,
+        4,
+        185,
+        200
+      ],
+      "sha256": "ef8e9ac5c2d512d4f550f6fa7722b6b6f4b849c4192882f962229653f6048fc1"
+    },
+    {
+      "folder": "items",
+      "id": "lost_bell",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        39,
+        4,
+        180,
+        200
+      ],
+      "sha256": "a27f2c724ca1f90d48e796635f2fdc787c29ee40a62da7378e4e4202931ef856"
+    },
+    {
+      "folder": "items",
+      "id": "abyss_night_stone",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        32,
+        4,
+        187,
+        200
+      ],
+      "sha256": "844d4108b8a1932b7c2b43d4a7d659fcfcbf17d9b79bdf2fb8355f3f8610cc1d"
+    },
+    {
+      "folder": "items",
+      "id": "star_astrolabe",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        24,
+        4,
+        195,
+        200
+      ],
+      "sha256": "4e1758e2eb41c845081cde621fc17f9e9c87d0f446e4aecbf195d56919cd9d52"
+    },
+    {
+      "folder": "items",
+      "id": "vault_golden_chest",
+      "size": [
+        220,
+        194
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        4,
+        4,
+        216,
+        190
+      ],
+      "sha256": "a9956da1a2c8e85d44f510dcc093bdcd656130d5760f43003145eb6f36a58dab"
+    },
+    {
+      "folder": "items",
+      "id": "dragon_eye_pearl",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        21,
+        4,
+        199,
+        200
+      ],
+      "sha256": "c7366cf54cbdb642470e084dcdba3d879f70bb2126beeca9cf4fb6f12988c078"
+    },
+    {
+      "folder": "shop",
+      "id": "basic_worm",
+      "size": [
+        220,
+        170
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        4,
+        4,
+        216,
+        166
+      ],
+      "sha256": "0951c3068f8f6504672ef189327ed6db9b1f1bec72983e031beb5107f820c61d"
+    },
+    {
+      "folder": "shop",
+      "id": "glow_bait",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        23,
+        4,
+        196,
+        200
+      ],
+      "sha256": "593ff8dda85f1223148f8d86b60338a41bab777f40635e553f5c141c6f26dac3"
+    },
+    {
+      "folder": "shop",
+      "id": "golden_lure",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        13,
+        4,
+        206,
+        200
+      ],
+      "sha256": "4a25a843299ebb61d59e69572f9288ce8100f6680d8c6765ee133af267b193dc"
+    },
+    {
+      "folder": "shop",
+      "id": "oxygen",
+      "size": [
+        220,
+        204
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "bounds": [
+        49,
+        4,
+        170,
+        200
+      ],
+      "sha256": "2dd3a344e02ac52861bb10972938a1efb80b7c7319cae1a10e3e0909ab33073c"
+    }
+  ]
+}

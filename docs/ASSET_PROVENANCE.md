@@ -35,3 +35,27 @@ If a later contributor identifies third-party material or conflicting terms,
 do not assume this record overrides them. Open an issue with the affected file
 paths and evidence so the maintainers can correct the attribution or remove the
 files.
+
+## 2026-09-02 P1 art pack
+
+The repository maintainer supplied this pack for inclusion in Rainholm Fish on
+2026-09-02. As with the P0 delivery, the archive did not identify third-party
+source files, authors, URLs, or separate license terms. The files are
+distributed as project artwork under the repository-wide copyright and
+licensing terms.
+
+| Directory | Files | Purpose |
+| --- | ---: | --- |
+| `web/assets/items/` | 25 | Art for every treasure and key in the engine catalog |
+| `web/assets/shop/` | 4 | Three bait products and the oxygen product |
+
+All 29 files are transparent RGBA PNGs, 220 pixels wide and between 85 and 204
+pixels high. The original delivery report and checksums are kept at
+[`web/assets/P1-ASSET-REPORT.json`](../web/assets/P1-ASSET-REPORT.json) and
+[`web/assets/P1-SHA256SUMS.txt`](../web/assets/P1-SHA256SUMS.txt).
+
+To verify this delivery from `web/assets/`:
+
+```bash
+shasum -a 256 -c P1-SHA256SUMS.txt
+```
