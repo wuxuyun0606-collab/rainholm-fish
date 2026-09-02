@@ -1,3 +1,4 @@
+import json
 import re
 import struct
 import unittest
@@ -21,7 +22,9 @@ class FallenStarAssetTests(unittest.TestCase):
     def test_bundle_maps_fallen_star_name_and_art(self):
         bundle = (ASSETS / "index-AxS0zlpM.js").read_text(encoding="utf-8")
         self.assertIn('qp={落星:"fallen_star",', bundle)
-        self.assertIn('Yp=new Set(["copper_bream","fallen_star",', bundle)
+        match = re.search(r"Yp=new Set\((\[[^]]+\])\)", bundle)
+        self.assertIsNotNone(match)
+        self.assertIn("fallen_star", json.loads(match.group(1)))
 
     def test_enhancement_has_catch_trigger_and_local_preview(self):
         enhancement = (ASSETS / "rainholm-enhancements.js").read_text(encoding="utf-8")
@@ -45,7 +48,7 @@ class FallenStarAssetTests(unittest.TestCase):
         page = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertIn("rainholm-enhancements.js?v=18", page)
         self.assertIn("rainholm-enhancements.css?v=18", page)
-        self.assertIn("index-AxS0zlpM.js?v=4", page)
+        self.assertIn("index-AxS0zlpM.js?v=5", page)
 
     def test_catch_card_wave_is_clipped_without_clipping_badges(self):
         stylesheet = (ASSETS / "rainholm-enhancements.css").read_text(encoding="utf-8")

@@ -1,0 +1,37 @@
+# Asset provenance
+
+This document records the provenance and release checks for artwork added after
+the initial Rainholm Fish release. It supplements, but does not replace,
+[`LICENSE`](../LICENSE), [`LICENSING.md`](../LICENSING.md), or [`NOTICE`](../NOTICE).
+
+## 2026-09-02 P0 art pack
+
+The repository maintainer supplied this pack for inclusion in Rainholm Fish on
+2026-09-02. The delivery archive did not identify any third-party source files,
+authors, URLs, or separate license terms. The files are therefore distributed
+as project artwork under the repository-wide copyright and licensing terms.
+
+The pack fills the first-priority illustration gaps:
+
+| Directory | Files | Purpose |
+| --- | ---: | --- |
+| `web/assets/fish/` | 60 | Remaining surface and dive fish illustrations |
+| `web/assets/events/` | 11 | Three surface events and four closed/open chest pairs |
+| `web/assets/ui/` | 4 | Dive, oxygen, chest, and catch-log icons |
+
+All 75 files are transparent RGBA PNGs. Fish and event illustrations are 220
+pixels wide; UI icons are 195×199 pixels. The original delivery report is kept
+at [`web/assets/P0-ASSET-REPORT.json`](../web/assets/P0-ASSET-REPORT.json), and
+the original checksums are kept at
+[`web/assets/P0-SHA256SUMS.txt`](../web/assets/P0-SHA256SUMS.txt).
+
+To verify the delivered files from `web/assets/`:
+
+```bash
+shasum -a 256 -c P0-SHA256SUMS.txt
+```
+
+If a later contributor identifies third-party material or conflicting terms,
+do not assume this record overrides them. Open an issue with the affected file
+paths and evidence so the maintainers can correct the attribution or remove the
+files.
