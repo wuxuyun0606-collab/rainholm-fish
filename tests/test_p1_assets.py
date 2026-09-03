@@ -46,6 +46,12 @@ class P1AssetTests(unittest.TestCase):
         product_files = {path.stem for path in (ASSETS / "shop").glob("*.png")}
         self.assertEqual(product_files, product_ids)
 
+    def test_bundle_renders_item_and_shop_art(self):
+        bundle = (ASSETS / "index-AxS0zlpM.js").read_text(encoding="utf-8")
+        self.assertIn('Nn(`assets/items/${T.id}.png`)', bundle)
+        self.assertIn('Nn(`assets/shop/${p}.png`)', bundle)
+        self.assertIn('Nn(`assets/shop/${_.id}.png`)', bundle)
+
     def test_report_declares_complete_p1_pack(self):
         self.assertTrue(self.report["ok"])
         self.assertEqual(self.report["counts"], {"items": 25, "shop": 4})
