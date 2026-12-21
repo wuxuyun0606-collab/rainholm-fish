@@ -59,3 +59,14 @@ To verify this delivery from `web/assets/`:
 ```bash
 shasum -a 256 -c P1-SHA256SUMS.txt
 ```
+
+## 2026-12-21 · 荷风与小塔
+
+The Lotus update uses project artwork for 11 fishing spots. Each spot has a
+landscape, portrait and thumbnail WebP in `web/assets/lotus/maps/`. The public
+client also includes the otter animation sheets, underwater poses and interface
+decorations. The original pond backgrounds remain available as fallbacks.
+
+The bundled title font is a web subset of LXGW WenKai. Its copyright notices,
+additional permission and SIL Open Font License are in
+[OFL.txt](../web/assets/lotus/OFL.txt).

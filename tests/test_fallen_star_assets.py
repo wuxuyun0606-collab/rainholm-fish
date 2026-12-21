@@ -48,7 +48,7 @@ class FallenStarAssetTests(unittest.TestCase):
         page = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertIn("rainholm-enhancements.js?v=18", page)
         self.assertIn("rainholm-enhancements.css?v=18", page)
-        self.assertIn("index-AxS0zlpM.js?v=6", page)
+        self.assertIn("index-AxS0zlpM.js?v=7", page)
 
     def test_catch_card_wave_is_clipped_without_clipping_badges(self):
         stylesheet = (ASSETS / "rainholm-enhancements.css").read_text(encoding="utf-8")
