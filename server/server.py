@@ -1105,6 +1105,175 @@ def _cast_feed_text(actor, s, r, hook_quality):
 
 
 # ── 路由 ───────────────────────────────────────────────────────────────
+# One shared five-minute visit. Only the server knows the other locations.
+OTTER_INTERVAL = 300
+OTTER_GRACE = 15
+AI_MOVE_INTERVAL = 60
+
+
+def _otter_visit(now):
+    """Rotate under _LOCK, retaining only the previous visit for late requests."""
+    slot = int(now // OTTER_INTERVAL)
+    last = POND.get("otter_visit", {})
+    if last.get("slot") == slot:
+        return last
+    # 18% per starter water, 4.5% per other water, 10% away.
+    weights = [36 if spot in SPOT_ORDER[:3] else 9 for spot in SPOT_ORDER]
+    spot = _SYSRNG.choices((*SPOT_ORDER, None), weights=weights + [20])[0]
+    previous = last.get("spot") if last.get("slot") == slot - 1 else None
+    visit = {"slot": slot, "spot": spot, "previous": previous}
+    POND["otter_visit"] = visit
+    return visit
+
+
+def _otter_view(p):
+    now = time.time()
+    visit = _otter_visit(now)
+    current = p["engine"]["location_id"]
+    here = current == visit["spot"]
+    return {"here": here, "present": here, "spot": current if here else None,
+            "server_time": now, "until": (visit["slot"] + 1) * OTTER_INTERVAL}
+
+
+@app.get("/api/pond/otter")
+def api_otter():
+    actor = _actor()
+    if not actor:
+        return _forbidden()
+    with _LOCK:
+        p = _player(actor)
+        if p is None:
+            return jsonify(ok=False, error="not_joined"), 400
+        return jsonify(ok=True, **_otter_view(p))
+
+
+def _move_to(actor, p, spot):
+    """Both the map picker and casts must respect unlocks and the AI cooldown."""
+    s = _bind_engine(p)
+    if not isinstance(spot, str) or spot not in engine.LOCATIONS:
+        return "", (jsonify(ok=False, error="bad_spot", text="没有这个钓点"), 400)
+    if spot == s["location_id"]:
+        return "", None
+    now = time.time()
+    wait = p.get("last_move", 0) + AI_MOVE_INTERVAL - now
+    if actor in AI_HOOK_LOCKED and wait > 0:
+        return "", (jsonify(ok=False, error="move_cooldown", retry_after=int(wait) + 1,
+                            text="换钓点后请稍等一分钟再出发。"), 429)
+    _apply_proficiency_unlocks(s)
+    status = _spot_status(spot, s)
+    if not status["unlocked"]:
+        _persist()
+        return "", (jsonify(ok=False, error="spot_locked", text=status["locked_reason"],
+                            spot_locked_reason=status["locked_reason"], progress=status["progress"]), 400)
+    message = engine._c_goto(spot)
+    if s["location_id"] != spot:
+        return "", (jsonify(ok=False, error="spot_locked", text=message, spot_locked_reason=message), 400)
+    p["last_move"] = now
+    return message, None
+
+
+@app.post("/api/pond/move")
+def api_move():
+    actor = _actor()
+    if not actor:
+        return _forbidden()
+    data = request.get_json(silent=True)
+    spot = data.get("spot") if isinstance(data, dict) else None
+    with _LOCK:
+        p = _player(actor)
+        if p is None:
+            return jsonify(ok=False, error="not_joined"), 400
+        _, error = _move_to(actor, p, spot)
+        if error:
+            return error
+        _touch(p)
+        _persist()
+        return jsonify(ok=True, spot=spot, profile=_profile(actor, p))
+
+
+def _otter_reward():
+    roll = _SYSRNG.randrange(1000)
+    if roll < 600:
+        if roll < 3:
+            amount = 666
+        elif roll < 60:
+            amount = _SYSRNG.randint(100, 665)
+        else:
+            amount = _SYSRNG.randint(1, 99)
+        return {"type": "jade", "amount": amount, "jackpot": amount == 666}
+    bait = _SYSRNG.choice(tuple(engine.BAITS))
+    return {"type": "item", "id": bait, "name": engine.BAITS[bait]["name"],
+            "qty": _SYSRNG.randint(1, 3)}
+
+
+@app.post("/api/pond/otter_feed")
+def api_otter_feed():
+    actor = _actor()
+    if not actor:
+        return _forbidden()
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict) or set(body) != {"instance_id", "client_txn_id"}:
+        return jsonify(ok=False, error="bad_request"), 400
+    fish_id, txn = body["instance_id"], body["client_txn_id"]
+    if not all(isinstance(x, str) and 0 < len(x) <= 128 and x == x.strip() for x in (fish_id, txn)):
+        return jsonify(ok=False, error="bad_request"), 400
+    with _LOCK:
+        p = _player(actor)
+        if p is None:
+            return jsonify(ok=False, error="not_joined"), 400
+        cached = _cached_txn(p, txn)
+        if cached:
+            prior = cached["body"]
+            if not prior.get("otter_feed") or prior["fish"]["instance_id"] != fish_id:
+                return jsonify(ok=False, error="txn_conflict"), 409
+            return jsonify(dict(prior, replayed=True, profile=_profile(actor, p)))
+
+        now = time.time()
+        visit = _otter_visit(now)
+        s = p["engine"]
+        spot = s["location_id"]
+        start = visit["slot"] * OTTER_INTERVAL
+        grace = (now - start < OTTER_GRACE and visit["previous"] == spot
+                 and p["joined_at"] < start and p.get("last_move", 0) < start)
+        if visit["spot"] != spot and not grace:
+            return jsonify(ok=False, error="otter_absent"), 409
+        fish = next((c for c in s["catch_inventory"] if c["instance_id"] == fish_id), None)
+        if fish is None:
+            return jsonify(ok=False, error="fish_missing"), 404
+
+        # Stage player changes and the receipt together. A failed save must
+        # leave the fish available for a safe retry, with no phantom reward.
+        reward = _otter_reward()
+        updated = dict(p, engine=dict(s), txn_cache=dict(p.get("txn_cache", {})))
+        state = updated["engine"]
+        state["catch_inventory"] = [c for c in s["catch_inventory"] if c is not fish]
+        if reward["type"] == "jade":
+            state["points"] += reward["amount"]
+            line = "这颗石头亮晶晶的，送给你！"
+        else:
+            bait = reward["id"]
+            state["bait_inventory"] = s["bait_inventory"].copy()
+            state["bait_inventory"][bait] = state["bait_inventory"].get(bait, 0) + reward["qty"]
+            line = "给你留了鱼饵，下次再一起钓！"
+        _touch(updated)
+        receipt = {"ok": True, "otter_feed": True, "fish": fish, "reward": reward,
+                   "line": line, "profile": _profile(actor, updated)}
+        _store_txn(updated, txn, receipt)
+        old_feed, old_id = POND["feed"], POND["next_feed_id"]
+        POND["players"][actor] = updated
+        try:
+            if reward.get("jackpot"):
+                POND["feed"] = old_feed.copy()
+                _feed_add("event", actor, "%s 喂了小塔，收到 666 灵玉！" % DISPLAY_NAMES.get(actor, actor),
+                          extra={"kind": "otter_jackpot"})
+            _persist()
+        except Exception:
+            POND["players"][actor] = p
+            POND["feed"], POND["next_feed_id"] = old_feed, old_id
+            raise
+        return jsonify(receipt)
+
+
 @app.get("/api/pond/state")
 def api_state():
     actor = _actor()
@@ -1124,6 +1293,7 @@ def api_state():
         you_engine = POND["players"][actor]["engine"] if actor in POND["players"] else None
         return jsonify({"ok": True, "you": actor,
                         "joined": actor in POND["players"],
+                        "otter": _otter_view(_player(actor)) if you_engine else None,
                         "players": players,
                         "feed_head": POND["next_feed_id"] - 1,
                         "locations": _locations_payload(you_engine)})
@@ -1209,23 +1379,10 @@ def api_cast():
                             "text": "先 POST /api/pond/join 入座"}), 400
         s = _bind_engine(p)
         goto_text = ""
-        if spot and spot != s["location_id"]:
-            if spot not in engine.LOCATIONS:
-                return jsonify({"ok": False, "error": "bad_spot",
-                                "text": "没有这个钓点：%s" % spot}), 400
-            _apply_proficiency_unlocks(s)
-            status = _spot_status(spot, s)
-            if not status["unlocked"]:   # 熟练度不够
-                _persist()
-                return jsonify({"ok": False, "error": "spot_locked",
-                                "text": status["locked_reason"],
-                                "spot_locked_reason": status["locked_reason"],
-                                "progress": status["progress"]}), 400
-            goto_text = engine._c_goto(spot)
-            if s["location_id"] != spot:   # 理论上不会发生（上面已确认解锁），兜底
-                _persist()
-                return jsonify({"ok": False, "error": "spot_locked",
-                                "text": goto_text, "spot_locked_reason": goto_text}), 400
+        if spot:
+            goto_text, error = _move_to(actor, p, spot)
+            if error:
+                return error
         bag_len_before = len(s["catch_inventory"])
         preview_fish_id = None
         if (request.remote_addr in ("127.0.0.1", "::1")
